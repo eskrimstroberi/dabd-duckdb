@@ -1,0 +1,33 @@
+﻿UKURAN FILE
+  Format  Ukuran (MB)           Metode  Penghematan vs CSV (%)
+    CSV         0.04    DuckDB native                     0.0
+Parquet         0.02    DuckDB native                    50.0
+    ORC         0.05 DuckDB extension                   -25.0
+   Avro         0.05 PyArrow fallback                   -25.0
+
+VALIDASI JUMLAH BARIS
+  Format  Baris
+    CSV    744
+Parquet    744
+    ORC    744
+   Avro    744
+
+WAKTU EKSEKUSI (detik)
+                           CSV   Parquet       ORC      Avro
+COUNT DATA           0.084689  0.001669  0.001087  0.006755
+BACA BEBERAPA KOLOM  0.087148  0.002169  0.001226  0.005916
+FILTER PM2.5         0.078085  0.002852  0.001592  0.006270
+FILTER + TANGGAL     0.160900  0.003751  0.002894  0.006623
+AGREGASI PM2.5       0.077767  0.001804  0.001372  0.005572
+GROUP BY TANGGAL     0.083235  0.001983  0.002518  0.006566
+
+PERBANDINGAN WAKTU CSV / FORMAT (x)
+                      CSV  Parquet    ORC   Avro
+COUNT DATA           1.0    50.76  77.91  12.54
+BACA BEBERAPA KOLOM  1.0    40.18  71.10  14.73
+FILTER PM2.5         1.0    27.38  49.06  12.45
+FILTER + TANGGAL     1.0    42.89  55.59  24.30
+AGREGASI PM2.5       1.0    43.12  56.70  13.96
+GROUP BY TANGGAL     1.0    41.97  33.05  12.68
+
+Selesai. Hasil ada di folder 'hasil_duckdb/'

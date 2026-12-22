@@ -1,0 +1,5 @@
+Format,Ukuran (MB),Metode,Penghematan vs CSV (%)
+CSV,0.04,DuckDB native,0.0
+Parquet,0.02,DuckDB native,50.0
+ORC,0.05,DuckDB extension,-25.0
+Avro,0.05,PyArrow fallback,-25.0
